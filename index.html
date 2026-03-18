@@ -1,11 +1,204 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Asistente de Motos</title>
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      border-bottom: 2px solid #e94560;
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    header .logo {
+      width: 48px;
+      height: 48px;
+      background: #e94560;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    header p {
+      font-size: 13px;
+      color: #aaa;
+      margin-top: 2px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 60px 20px 40px;
+      background: linear-gradient(180deg, #16213e 0%, #0f0f0f 100%);
+    }
+
+    .hero h2 {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #e94560, #f5a623);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #aaa;
+      max-width: 500px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding: 0 20px 60px;
+    }
+
+    .card {
+      background: #1a1a2e;
+      border: 1px solid #2a2a4a;
+      border-radius: 16px;
+      padding: 28px 24px;
+      width: 220px;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #e94560;
+    }
+
+    .card .icon {
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #888;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: #555;
+      font-size: 13px;
+      border-top: 1px solid #1a1a1a;
+    }
+
+    /* Estilos del chat de n8n */
+    #n8n-chat {
+      --chat--color-primary: #e94560;
+      --chat--color-primary-shade-50: #c73450;
+      --chat--color-primary-shade-100: #a01e38;
+      --chat--color-secondary: #f5a623;
+      --chat--color-white: #ffffff;
+      --chat--color-light: #1a1a2e;
+      --chat--color-light-shade-50: #16213e;
+      --chat--color-light-shade-100: #0f0f0f;
+      --chat--color-medium: #aaaaaa;
+      --chat--color-dark: #ffffff;
+      --chat--color-disabled: #555555;
+      --chat--color-typing: #888888;
+      --chat--spacing: 16px;
+      --chat--border-radius: 12px;
+      --chat--window--width: 420px;
+      --chat--window--height: 600px;
+    }
+  </style>
 </head>
 <body>
-    
+
+  <header>
+    <div class="logo">🏍️</div>
+    <div>
+      <h1>MotoAsistente</h1>
+      <p>Tu experto en motocicletas disponible 24/7</p>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h2>¿En qué podemos ayudarte?</h2>
+    <p>Consulta precios, resuelve dudas técnicas y obtén asesoría especializada sobre tu moto al instante.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🔧</div>
+      <h3>Soporte Técnico</h3>
+      <p>Diagnóstico y solución de problemas mecánicos</p>
+    </div>
+    <div class="card">
+      <div class="icon">💰</div>
+      <h3>Precios</h3>
+      <p>Consulta precios de repuestos y accesorios</p>
+    </div>
+    <div class="card">
+      <div class="icon">🛒</div>
+      <h3>Asesoría Comercial</h3>
+      <p>Te ayudamos a elegir la moto perfecta</p>
+    </div>
+  </div>
+
+  <div id="n8n-chat"></div>
+
+  <footer>
+    <p>MotoAsistente © 2025 · Powered by IA</p>
+  </footer>
+
+  <script type="module">
+    import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+    createChat({
+      webhookUrl: 'https://anderson7.app.n8n.cloud/webhook/4e7310a3-567d-4ff7-b474-39eff33b275c/chat',
+      mode: 'window',
+      chatInputKey: 'chatInput',
+      showWelcomeScreen: true,
+      defaultLanguage: 'en',
+      i18n: {
+        en: {
+          title: '🏍️ MotoAsistente',
+          subtitle: 'Estoy aquí para ayudarte con tu moto',
+          footer: '',
+          getStarted: 'Iniciar conversación',
+          inputPlaceholder: 'Escribe tu pregunta aquí...',
+        }
+      }
+    });
+  </script>
+
 </body>
 </html>
